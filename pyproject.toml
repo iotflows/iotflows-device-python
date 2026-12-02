@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iotflows-device"
+version = "1.1.0"
+description = "IoTFlows device/gateway client: publish machine execution state, production counts and metrics to IoTFlows over MQTT."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "IoTFlows", email = "support@iotflows.com" }]
+requires-python = ">=3.9"
+dependencies = ["paho-mqtt>=2.0,<3"]
+keywords = ["iotflows", "iot", "mqtt", "industrial", "oee", "machine-monitoring"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Manufacturing",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://iotflows.com"
+Source = "https://github.com/iotflows/iotflows-device-python"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "PROTOCOL.md", "README.md", "LICENSE"]
